@@ -1,0 +1,46 @@
+# Adding Additional Logging Context #
+
+Sometimes you need to log the same data across all methods of a type. For example, you may want to log the security context at each operation. ESP can automatically add context information for any *interface implementation* (this does not work for class-based EventSources).
+
+To do this, implement an ITraceContextProvider and register the provider for your logging type.
+
+	public interface IMyLogger
+	{
+		void LogSomething(int number, SomeData data);
+	}
+
+	class PrincipalNameContextProvider : ITraceContextProvider
+	{
+		public string ProvideContext()
+		{
+			return WindowsIdentity.GetCurrent().Name;
+		}
+	}
+
+	EventSourceImplementer.RegisterProvider<IMyLogger>(new PrincipalNameContextProvider());
+	var data = new SomeData() { Count = 6, Name = "Jones" };
+	var log = EventSourceImplementer.GetEventSourceAs<IMyLogger>();
+	ConsoleEventListener listener = new ConsoleEventListener();
+	listener.EnableEvents((EventSource)log, EventLevel.LogAlways, (EventKeywords)(-1));
+	log.LogSomething(11, data);
+
+Be sure to register the provider before creating any instances of your logger.
+
+When you attach a context provider to an interface, ESP will automatically add an additional `context` parameter to the end of the parameter list, then call the context provider to fill in the context for the call.
+
+The code above outputs:
+
+	SourceId : 202f3f6c-8ea0-5ddb-a393-8d22d099ca64
+	EventId : 1
+	Keywords : 1
+	Level : Informational
+	Message :
+	Opcode : Info
+	Task : 65533
+	Version : 0
+	Payload : [number : 11] [data : {"Count":6,"Name":"Jones"}] [Context : TEST\jonw]
+	
+	EventName : LogSomethingInfo
+	Timestamp : 2013-03-04T20:18:09.4463374Z
+
+Notice how there is an additional context parameter. If you need to output a complex object, you are responsible for serializing the object as a string.
