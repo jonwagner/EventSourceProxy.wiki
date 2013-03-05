@@ -15,6 +15,4 @@ If you do this, you will get the following error:
 
 That's because ESP doesn't have access to your class. You can fix this with an assembly attribute. Add this to your AssemblyInfo.cs file:
 
-	[assembly: InternalsVisibleTo("EventSourceProxy")]
-
-BTW - if you require a strong-named version of ESP, let me know and we can add that feature.
+	[assembly: InternalsVisibleTo("EventSourceImplementation")]

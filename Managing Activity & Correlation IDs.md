@@ -6,7 +6,7 @@ One of the most valuable features of ETW is built-in support for Activity IDs. A
 
 Once you add an Activity ID, all of the events for an operation are grouped together. You can find the entire causal chain of events. Unfortunately, .NET 4.5 EventSource doesn't expose Activity ID and the EventProvider class in .NET is actually broken.
 
-The ESP library includes the EventSourceProxy.Activity.dll assembly with the EventActivityScope class. EventActivityScope makes it trivial to add Activity IDs to your code:
+The ESP library includes the EventActivityScope class. EventActivityScope makes it trivial to add Activity IDs to your code:
 
 	using (EventActivityScope scope = new EventActivityScope())
 	{
