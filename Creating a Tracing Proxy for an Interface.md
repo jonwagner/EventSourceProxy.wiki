@@ -48,3 +48,7 @@ If your code is factored into different interfaces, and you are using an IoC con
 	Bind<ICalculator>().ToMethod(context => TracingProxy.Create<ICalculator>(new Calculator()));
 
 And now whenever you need an ICalculator, you get a calculator with ETW logging.
+
+## Methods that Return Tasks ##
+
+If your method returns a Task, ESP will defer the completed notification until the Task completes. That way the logger has the opportunity to log the results of the task.

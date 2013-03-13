@@ -89,3 +89,7 @@ Example:
 	}
 
 	EventSourceImplementer.RegisterProvider<IMyLogger>(new MyJsonObjectSerializer());
+
+## Exception Handling ##
+
+If you write your own serialization provider, we recommend that you trap any exceptions in your provider. You don't want turning on logging to affect the behavior of your code.

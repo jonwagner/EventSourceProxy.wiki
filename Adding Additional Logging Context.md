@@ -44,3 +44,7 @@ The code above outputs:
 	Timestamp : 2013-03-04T20:18:09.4463374Z
 
 Notice how there is an additional context parameter. If you need to output a complex object, you are responsible for serializing the object as a string.
+
+## Exception Handling ##
+
+If you write your own context provider, we recommend that you trap any exceptions in your provider. You don't want turning on logging to affect the behavior of your code.

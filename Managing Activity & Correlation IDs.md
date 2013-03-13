@@ -41,3 +41,9 @@ You can also nest scopes:
 You can get the current activityID by calling EventActivityScope.CurrentActivityId.
 
 HINT: Activity IDs are GUIDs. When graphically displaying Activity IDs in a log, we convert the first 3 bytes to an RGB value and display a colored block. GUIDs are random enough that it's pretty easy to tell which events go together.
+
+## EventActivityScope and TracingProxy ##
+
+If you create a TracingProxy with TracingProxy.CreateWithActivityScope, the proxy will automatically create an EventActivityScope around all calls to the proxy. This is helpful when the proxy will be called from a context that does not automatically generate a scope, such as in an executable or MVC application. WCF will automatically create a scope for you when it activates a service.
+
+You should generally use CreateWithActivityScope all the time, but if you want to avoid the overhead of creating a scope (it's small), then use the Create method, which skips creating an ActivityScope.
