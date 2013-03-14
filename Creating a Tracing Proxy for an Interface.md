@@ -8,7 +8,8 @@ Given an IMyInterface, we want:
 	* For each method,
 		* Call the EventSource for IMyInterface
 		* Call the original interface
-		* Call the EventSource for IMyInterface with a completed notification
+		* Call the EventSource for IMyInterface with a _Completed notification
+		* If an exeception occurs on the method, call a _Faulted notification
 
 The TracingProxy class does all of this for you. Let's say that you have defined an ICalculator interface and a Calculator implementation:
 
@@ -51,4 +52,4 @@ And now whenever you need an ICalculator, you get a calculator with ETW logging.
 
 ## Methods that Return Tasks ##
 
-If your method returns a Task, ESP will defer the completed notification until the Task completes. That way the logger has the opportunity to log the results of the task.
+If your method returns a Task, ESP will defer the completed notification until the Task completes. That way the logger has the opportunity to log the results of the task. If the Task faults, ESP will log the exception from the Task.
