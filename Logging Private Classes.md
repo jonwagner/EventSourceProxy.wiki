@@ -11,7 +11,7 @@ So far, all of our examples have been with public classes and interfaces. You ma
 
 If you do this, you will get the following error:
 
-	Unhandled Exception: System.TypeLoadException: Type 'CalculatorEventSource_Implemented' from assembly 'EventSourceProxy, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null' is attempting to implement an inaccessible interface.
+	Unhandled Exception: System.TypeLoadException: Type 'CalculatorEventSource_Implemented' from assembly 'EventSourceImplementation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null' is attempting to implement an inaccessible interface.
 
 That's because ESP doesn't have access to your class. You can fix this with an assembly attribute. Add this to your AssemblyInfo.cs file:
 

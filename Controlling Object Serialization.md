@@ -1,6 +1,6 @@
 # Controlling Object Serialization #
 
-Although EventSource will only log basic types, such as int and string, ESP allows you to log entire objects. By default, ESP will convert objects to JSON strings when logging.
+Although EventSource will only log basic types, such as int and string, ESP allows you to log entire objects. By default, ESP will convert objects to JSON strings when logging in Verbose mode. (For performance reasons, by default, ESP will not serialize objects in Informational mode.)
 
 	public class SomeData
 	{
@@ -64,27 +64,36 @@ This outputs:
 	EventName : LogSomethingInfo
 	Timestamp : 2013-03-04T20:07:17.3171035Z
 
+## Changing the EventLevel for Serializing Objects ##
+
+By default, the JSON serializer only serializes objects when logging in verbose mode. You can change that with the TraceSerialization Attribute. You can apply the attribute to a class, interface, method, parameter, or type of a parameter.
+
+	[TraceSerialization(Level=EventLevel.LogAlways)]
+	public interface IMyLogger
+	{
+		void LogSomething(int number, SomeData data);
+	}
+
+You can also control serialization of objects by overriding the serialization provider or implementing a custom provider:
+
+	EventSourceImplementer.RegisterProvider<IMyLogger>(new JsonObjectSerializer(EventLevel.LogAlways));
+
+
 ## Implementing a Custom Serializer ##
 
 For more complex serialization needs, you can implement your own serializer. For example, you may only want to serialize certain types of objects, or you may want to optimize the size of the serialized data. To do this, just implement ITraceSerializationProvider.
 
-There are two methods to implement:
+You only need to implement one method:
 
-* `ShouldSerialize(MethodInfo, int parameterIndex)` - this is called at setup time once per parameter per method to determine whether the parameter should be serialized. Return true to tell ESP to serialize the parameter, false to tell ESP to skip the parameter. If false is returned, ESP will optimize the emitted IL to skip saving the parameter.
-* `SerializeObject(object value, RuntimeMethodHandle, int parameterIndex)` - this is called at runtime to serialize the parameter. Convert the object to a string and return it. A handle to the method and a parameter index are provided to provide context information about the parameter.
+* `SerializeObject(object value, TraceSerializationContext context)` - this is called at runtime to serialize the parameter. Convert the object to a string and return it.
 
 Example:
 
 	public class MyJsonObjectSerializer : ITraceSerializationProvider
 	{
-		public override string SerializeObject(object value, RuntimeMethodHandle methodHandle, int parameterIndex)
+		public override string SerializeObject(object value, TraceSerializationContext context)
 		{
 			return JsonConvert.SerializeObject(value);
-		}
-
-		public bool ShouldSerialize(MethodInfo methodInfo, int parameterIndex)
-		{
-			return true;
 		}
 	}
 

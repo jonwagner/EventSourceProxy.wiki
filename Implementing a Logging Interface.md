@@ -31,3 +31,27 @@ To log events, simply call the appropriate method on the log object:
 	Log.Add(1, 2);
 
 That's it. ESP does the rest.
+
+In fact, ESP fills in the Event Attributes for you, so you don't need to do that if you don't have a reason to define any of the values. We can rip them out and get the same results:
+
+	[EventSourceImplementation(Name="Calculator")]
+	public interface ICalculatorEventSource
+	{
+		void Clear();
+		int Add(int x, int y);
+		int Multiply(int x, int y);
+	}
+
+	// somewhere else in our code...
+	public static ICalculatorEventSource Log = EventSourceImplementer.GetEventSourceAs<ICalculatorEventSource>();
+
+## Default Event Attribute Values ##
+
+By default, if you do not specify an Event Attribute, ESP will do the following:
+
+* ID - one higher than the greatest ID in use.
+* Message - {0} {1}... one for each parameter on the method.
+* Level - informational unless overridden by the EventAttributeProvider.
+* OpCodes - none
+* Tasks - none
+* Keywords - ESP uses one bit per method, in the order they are declared. _Completed and _Faulted events share the same keyword as their invocation method.

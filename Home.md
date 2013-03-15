@@ -36,6 +36,7 @@ Follow [@jonwagnerdotcom](http://twitter.com/#!jonwagnerdotcom) for latest updat
 
 ## Managing the Details ##
 
+* [[Configuring ESP]]
 * [[Controlling Logging Details through Attributes]]
 * [[Controlling Object Serialization]]
 * [[Adding Additional Logging Context]]

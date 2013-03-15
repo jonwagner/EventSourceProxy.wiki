@@ -2,16 +2,16 @@
 
 Sometimes you need to log the same data across all methods of a type. For example, you may want to log the security context at each operation. ESP can automatically add context information for any *interface implementation* (this does not work for class-based EventSources).
 
-To do this, implement an ITraceContextProvider and register the provider for your logging type.
+To do this, derive from TraceContextProvider and register the provider for your logging type.
 
 	public interface IMyLogger
 	{
 		void LogSomething(int number, SomeData data);
 	}
 
-	class PrincipalNameContextProvider : ITraceContextProvider
+	class PrincipalNameContextProvider : TraceContextProvider
 	{
-		public string ProvideContext()
+		public override string ProvideContext(InvocationContext context)
 		{
 			return WindowsIdentity.GetCurrent().Name;
 		}
@@ -44,6 +44,38 @@ The code above outputs:
 	Timestamp : 2013-03-04T20:18:09.4463374Z
 
 Notice how there is an additional context parameter. If you need to output a complex object, you are responsible for serializing the object as a string.
+
+## TraceContextProviderAttribute ##
+
+You can also attach your TraceContextProvider to a class or interface by using the TraceContextProvider Attribute:
+
+	[TraceContextProvider(typeof(PrincipalNameContextProvider))]
+	public interface IMyLogger
+	{
+		...
+	}
+
+## Granular TraceContext Control ##
+
+By default, if you attach a TraceContextProvider to an interface, it will add context to all of the methods on the interface. You can disable that by implementing ShouldProvideContext:
+
+	public override bool ShouldProvideContext(InvocationContext context)
+	{
+		return context.MethodInfo.Name == "MethodThatNeedsContext";
+	}
+
+You can also add the TraceContext attribute to the class or method to control context logging:
+
+	[TraceContext(false)]
+	public interface IMyLogger
+	{
+		[TraceContext(true)]
+		void LogSomething(int number, SomeData data);
+
+		void LogSomethingWithoutContext(int number, SomeData data);
+	}
+
+Note that attributes on methods override the attributes on the class.
 
 ## Exception Handling ##
 

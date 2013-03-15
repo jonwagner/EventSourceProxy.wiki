@@ -33,7 +33,7 @@ You can also add `Event` and `EventSource` attributes to your class and ESP will
 
 ## Instrumenting an Existing Interface ##
 
-You probably have a few interfaces designed into your existing code to provide boundaries between parts of your system. This is a great place to add tracing, but why write any code to do that. Let ESP do it for you! ESP can take any interface and create a proxy for it, with the calls being automatically logged to an ETW source.
+You probably have a few interfaces designed into your existing code to provide boundaries between parts of your system. This is a great place to add tracing, but why write any code to do that? Let ESP do it for you! ESP can take any interface and create a proxy for it, with the calls being automatically logged to an ETW source.
 
 Here is ESP wrapping an existing interface for tracing:
 

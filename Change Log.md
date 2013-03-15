@@ -1,9 +1,22 @@
 # Change Log #
 
-## v1.0.1 ##
+## v1.1.0 ##
 
-* Added _Faulted method for TracingProxy. See [[Creating a TracingProxy for an Interface]].
-* Faulted Tasks now also call the _Faulted method upon completion.
+* **NOTE: v1.1.0 is not compatible with v1.0.0**. You should be able to recompile your code and/or make minor changes. (Don't worry, we don't plan on breaking things again in the near future.)
+* EventAttributeProvider now lets you programmatically generate EventAttributes in addition to attributing your class.
+	* See [[Controlling Logging Details through Attributes]].
+* Context Provider - See [[Adding Additional Logging Context]].
+	* TraceContextProvider Attribute lets you define the context provider for an interface or method.
+	* TraceContext Attribute gives you granular control of when to log context information.
+* Serialization Provider - see [[Controlling Object Serialization]].
+	* TraceSerializationProvider Attribute lets you define the serialization provider for an interface or class.
+	* TraceSerialization Atttribute lets you define the serialization level  for an interface, class, method, parameter, or type of parameter
+* Exception Handling
+	* Added _Faulted method for TracingProxy. See [[Creating a TracingProxy for an Interface]].
+	* Faulted Tasks now also call the _Faulted method upon completion.
+	* The EventException Attribute lets you change the EventLevel of exceptions on methods.
+* Optimizations
+	* Converted providers and InvocationContexts to static values to reduce object allocations and increase performance.
 
 ## v1.0.0 ##
 
