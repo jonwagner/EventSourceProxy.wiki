@@ -50,6 +50,25 @@ If your code is factored into different interfaces, and you are using an IoC con
 
 And now whenever you need an ICalculator, you get a calculator with ETW logging.
 
+## Exceptions ##
+
+When a method throws an exception, a _Faulted event is generated. By default, it is at the Error level. You can change the level of exception events a few ways.
+
+Attribute the class or method with the EventException attribute:
+
+	public interface IBeerRepository
+	{
+		[EventException(Level.Warning)]
+		void BeerAdded(Beer beer);
+	}
+
+Register a different EventAttributeProvider for the interface:
+
+	// the first parameter is the start/completed level
+	// the second parameter is the exception level
+	EventSourceImplementer.RegisterProvider<IBeerRepository>(
+		new EventAttributeProvider(EventLevel.Informational, EventLevel.Warning));
+
 ## Methods that Return Tasks ##
 
 If your method returns a Task, ESP will defer the completed notification until the Task completes. That way the logger has the opportunity to log the results of the task. If the Task faults, ESP will log the exception from the Task.
