@@ -1,6 +1,11 @@
 # Change Log #
 
-## v1.1.0 ##
+## v1.1.2 ##
+
+* Removed dependency on FxCop for code analysis. Now using Visual Studio Code analysis.
+* Added more reliability around exception handling and object disposal.
+
+## v1.1.1 ##
 
 * **NOTE: v1.1.0 is not compatible with v1.0.0**. You should be able to recompile your code and/or make minor changes. (Don't worry, we don't plan on breaking things again in the near future.)
 * EventAttributeProvider now lets you programmatically generate EventAttributes in addition to attributing your class.
