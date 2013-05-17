@@ -4,6 +4,7 @@
 
 * Removed dependency on FxCop for code analysis. Now using Visual Studio Code analysis.
 * Added more reliability around exception handling and object disposal.
+* Added strong name to the assembly so it can be used by strong named projects. (stefanjokull@hotmail.com)
 
 ## v1.1.1 ##
 
