@@ -32,7 +32,7 @@ You can also nest scopes:
 			// events are still logged under scope1
 		}
 	
-		using (EventActivityScope scope3 = new EventActivityScope(reuseExistingActivityID: true))
+		using (EventActivityScope scope3 = new EventActivityScope(reuseExistingActivityID: false))
 		{
 			// events are logged under scope3
 		}
