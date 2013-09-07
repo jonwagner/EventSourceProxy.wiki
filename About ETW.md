@@ -2,7 +2,7 @@
 
 Event Tracing for Windows (ETW) is a kernel-level API that allows for high-performance data collection and tracing in Windows. It allows you to start and stop event tracing at a granular level, log to a very efficient buffering system, and consume events across the system.
 
-The documentation for ETW is here: [Event Tracing (Windows)](http://msdn.microsoft.com/en-us/library/windows/desktop/bb968803(v=vs.85).aspx)
+The documentation for ETW is here: [Event Tracing (Windows)](http://msdn.microsoft.com/en-us/library/windows/desktop/bb968803.aspx)
 
 Some of the benefits of ETW:
 
