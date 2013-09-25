@@ -1,5 +1,9 @@
 # Change Log #
 
+## v1.1.3 (unreleased) ##
+
+* Made EventSourceImplementer.RegisterProvider(Type, Type, object) private. It was intended that you use one of the two parameter methods.
+
 ## v1.1.2 ##
 
 * Removed dependency on FxCop for code analysis. Now using Visual Studio Code analysis.
