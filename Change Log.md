@@ -1,8 +1,9 @@
 # Change Log #
 
-## v1.1.3 (unreleased) ##
+## v2.0 (unreleased) ##
 
 * Made EventSourceImplementer.RegisterProvider(Type, Type, object) private. It was intended that you use one of the two parameter methods.
+* Added many ways for [[Controlling Logged Data]]. You can now use TraceAs attributes, or set up way cool TraceParameterProvider rules. Big, big thanks to Ian Bebbington (ibebbs) for help on this one.
 
 ## v1.1.2 ##
 

@@ -78,6 +78,15 @@ You can also control serialization of objects by overriding the serialization pr
 
 	EventSourceImplementer.RegisterProvider<IMyLogger>(new JsonObjectSerializer(EventLevel.LogAlways));
 
+## Customizing Serialization with TraceParameterProvider Rules ##
+
+The TraceParameterProvider can also do lots of transformations on objects when logging. You could define a serializer for an Email object with a simple global rule:
+
+	TraceParameterProvider.Default
+		.ForAnything().With<Email>()
+			.Trace(e => e.From, e => e.To); 
+
+This is really powerful. Please see [[Controlling Logged Data]] for a more thorough discussion.
 
 ## Implementing a Custom Serializer ##
 

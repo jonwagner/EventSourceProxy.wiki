@@ -56,3 +56,38 @@ Here is ESP wrapping an existing interface for tracing:
 
 	// all calls are automatically logged when the ETW source is enabled
 	int total = proxy.Add(1, 2);
+
+## Controlling the Data that is Logged ##
+
+The best way to control the data that is logged is to add TraceParameterProvider rules.
+
+Say you have the following interface:
+
+	interface IEmailer
+	{
+		void Send(Email email, DateTime when);
+		void Receive(Email email);
+		void Cancel(string from, string to, DateTime earliest, DateTime latest);
+	}
+
+	class Email
+	{
+		public string From;
+		public string To;
+		public string Subject;
+		public string Body;
+		public IEnumerable<byte[]> Attachments; 
+	}
+
+You can set up rules to log something entirely different to ETW. See [[Controlling Logged Data]] for a more thorough discussion.
+
+	TraceParameterProvider.Default
+		.For<IEmailer>()
+			.With<Email>()
+				.Trace(e => e.From).As("Sender") 
+				.Trace(e => e.To).As("Recipient")
+				.Trace(e => e.Subject).As("s")
+ 					.And(e => e.Body).As("b")
+					.TogetherAs("message")
+		.For<IEmailer>(m => m.Send(Any<Email>.Value, Any<DateTime>.Value)
+			.Ignore("when"); 

@@ -1,4 +1,4 @@
-# Controlling Logging Details Through Attributes #
+# Controlling Logging Events Through Attributes #
 
 Although you can define a logging interface as just any interface, you will probably want to customize the logging details a little bit. These are done through attributes on your class and methods.
 

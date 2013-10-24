@@ -13,6 +13,7 @@ Follow [@jonwagnerdotcom](http://twitter.com/#!jonwagnerdotcom) for latest updat
 - It's about zero effort to add logging to new code.
 - It's zero effort to add logging to existing interfaces.
 - Generated IL keeps overhead low, and it's almost nothing if tracing is off.
+- You have crazy interfaces, and want an easy way to log sane data. See [[Controlling Logged Data]]. It will blow your mind!
 
 ## A Quick Tour ##
 
@@ -36,8 +37,8 @@ Follow [@jonwagnerdotcom](http://twitter.com/#!jonwagnerdotcom) for latest updat
 
 ## Managing the Details ##
 
-* [[Configuring ESP]]
-* [[Controlling Logging Details through Attributes]]
+* [[Controlling Logging Events through Attributes]]
+* [[Controlling Logged Data]]
 * [[Controlling Object Serialization]]
 * [[Adding Additional Logging Context]]
 * [[Managing Activity & Correlation IDs]]

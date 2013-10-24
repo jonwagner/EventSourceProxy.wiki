@@ -2,7 +2,7 @@
 
 .NET 4.5 introduced the EventSource class to make it easier to work with ETW. EventSource is a base class that you derive from to define a logging interface. The EventSource class takes care of registering the provider and generating the manifest for your events, as well as converting your method parameters to event data.
 
-Here's an example of using EventSource:
+Here's an example of using EventSource directly:
 
 	[EventSource(Name="Calculator")]
 	public class CalculatorEventSource : EventSource
