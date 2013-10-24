@@ -172,7 +172,8 @@ So:
 You can use these rules for lots of cool things:
 
 * Control serialization of objects without writing your own TraceSerializationProvider
-* Emit context data without writing your own TraceContextProvider 
+* Emit context data without writing your own TraceContextProvider.
+	* See [[Adding Additional Logging Context]]
 
 ## Controlling Logged Data Through a Custom TraceParameterProvider ##
 

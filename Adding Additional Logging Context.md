@@ -2,12 +2,34 @@
 
 Sometimes you need to log the same data across all methods of a type. For example, you may want to log the security context at each operation. ESP can automatically add context information for any *interface implementation* (this does not work for class-based EventSources).
 
-To do this, derive from TraceContextProvider and register the provider for your logging type.
+Let's say you have this interface and you want to always log the current Windows identity.
 
 	public interface IMyLogger
 	{
 		void LogSomething(int number, SomeData data);
 	}
+
+## Adding Context using TraceParameterProvider ##
+
+You can simply add a TraceParameterProvider rule at startup:
+
+	public class PrincipalNameContext
+	{
+		public static void GetPrincipalName()
+		{
+			return WindowsIdentity.GetCurrent().Name;
+		}
+	}
+
+	// at startup
+	TraceParameterProvider.Default
+		.ForAnything()
+			.AddContext("windowsidentity", () => PrincipalNameContext.GetPrincipalName();
+ 
+
+## Adding a Custom TraceContextProvider ##
+
+To do this, derive from TraceContextProvider and register the provider for your logging type.
 
 	class PrincipalNameContextProvider : TraceContextProvider
 	{
