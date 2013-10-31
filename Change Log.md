@@ -5,6 +5,10 @@
 * Made EventSourceImplementer.RegisterProvider(Type, Type, object) private. It was intended that you use one of the two parameter methods.
 * Added many ways for [[Controlling Logged Data]]. You can now use TraceAs attributes, or set up way cool TraceParameterProvider rules. Big, big thanks to Ian Bebbington (ibebbs) for help on this one.
 
+## v1.1.3 ##
+
+* Fixed error with interfaces that have more than 44 methods/keywords on Windows 8.1.
+
 ## v1.1.2 ##
 
 * Removed dependency on FxCop for code analysis. Now using Visual Studio Code analysis.
