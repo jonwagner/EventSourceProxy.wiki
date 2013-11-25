@@ -1,6 +1,11 @@
 # Change Log #
 
-## v2.0 (unreleased) ##
+## v2.0.1 ##
+
+* Fixed Issue #11 - don't generate _Completed/_Faulted methods on a log when the type is derived from EventSource. This behavior can be overridden with the EventSourceImplementationAttribute.ImplementComplementMethods property.
+* Fixed Issue #12 - Added LocalizationResource to EventSourceImplementationAttribute. 
+
+## v2.0 ##
 
 * Made EventSourceImplementer.RegisterProvider(Type, Type, object) private. It was intended that you use one of the two parameter methods.
 * Added many ways for [[Controlling Logged Data]]. You can now use TraceAs attributes, or set up way cool TraceParameterProvider rules. Big, big thanks to Ian Bebbington (ibebbs) for help on this one.

@@ -29,6 +29,7 @@ The EventSourceImplementation Attribute controls how the logging class is create
 * Keywords - specifies the class to use for the EventKeywords implementation. By default, ESP will look in the class or auto-generate the Keywords.
 * Opcodes - specifies the class to use for the EventOpcodes implementation. By default, ESP will look in the class.
 * Tasks - specified the class to use for the EventTasks implementation. By default, ESP will look in the class.
+* ImplementComplementMethods - by default, ESP will generate _Completed and _Faulted methods on interfaces so that TracingProxies can log start/stop events. By default, ESP will not generate these methods for classes derived from EventSource. This can be overridden by setting the ImplementComplementMethods property.
 
 If you are using ESP to complete the implementation of an EventSource class, you can use the built-in EventSource attribute, but if you are using interface implementation, you must use the EventSourceImplementation Attribute.
 
