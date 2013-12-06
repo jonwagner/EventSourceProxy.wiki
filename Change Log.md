@@ -1,5 +1,10 @@
 # Change Log #
 
+## v2.0.2 ##
+
+* Fixed Issue #13 - parameters with rules are added in the order they are specified on the method, with the context parameter being last.
+* ImplementComplementMethods is no longer nullable, as it couldn't be used as a named attribute property.
+
 ## v2.0.1 ##
 
 * Fixed Issue #11 - don't generate _Completed/_Faulted methods on a log when the type is derived from EventSource. This behavior can be overridden with the EventSourceImplementationAttribute.ImplementComplementMethods property.
