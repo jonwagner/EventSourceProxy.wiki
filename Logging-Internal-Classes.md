@@ -1,6 +1,6 @@
-# Logging Private Classes #
+# Logging Internal Classes #
 
-So far, all of our examples have been with public classes and interfaces. You may want to keep your classes and interfaces private like this:
+So far, all of our examples have been with public classes and interfaces. You may want to keep your classes and interfaces internal like this:
 
 	abstract class CalculatorEventSource : EventSource
 	{
