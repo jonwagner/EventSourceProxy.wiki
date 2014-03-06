@@ -1,5 +1,17 @@
 # Change Log #
 
+## v3.0.0 ##
+
+* **IMPORTANT** - ESP now has autokeywords OFF by default. **This is a breaking change to the behavior of ESP.** Now ESP behaves just like a default EventSource would. If want autokeywords, you can turn it on by setting `EventSourceImplementer.ForceAutoKeywords` to true, or by adding `[EventSourceImplementation(AutoKeywords=true)]` to an interface or class definition. 
+
+## v2.1.1 ##
+
+* Parameter provider can now map subclass properties.
+
+## v2.1.0 ##
+
+* Support for NuGet version of EventSource
+
 ## v2.0.2 ##
 
 * Fixed Issue #13 - parameters with rules are added in the order they are specified on the method, with the context parameter being last.

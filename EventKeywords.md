@@ -4,13 +4,25 @@ EventKeywords let you specify groups of events. For example, you may classify yo
 a keyword level. 
 
 ## AutoKeywords ##
- 
-If you don't specify Keywords on your interface, ESP will generate one per method for you automatically. Just in case you need it later.
 
-Windows only allows 44 user keywords on an EventSource, and will throw an exception if you try to add more. So, when generating Keywords, ESP will do the following:
+You can also have ESP generate keywords for you. You can set it globally with:
+
+	EventSourceImplementer.ForceAutoKeywords = true
+
+You can set it on an individual event source with:
+
+	[EventSourceImplementation(AutoKeywords=true)]
+ 
+Windows only allows 44 user keywords on an EventSource, and will throw an exception if you try to add more. So, when generating Keywords, ESP will fold names using the following rules:
 
 * Fold XXX, BeginXXX, EndXXX, and XXXAsync into a Keyword for XXX.
 * Ignore any Keywords past the 44th Keywords.
+
+## Getting the Value of AutoKeywords ##
+
+If you need to programmatically access the value of a keyword, you can use:
+
+	EventKeywords kw = EventSourceImplementer.GetKeywordValue<T>(methodName);
 
 ## Too Many Keywords? ##
 
