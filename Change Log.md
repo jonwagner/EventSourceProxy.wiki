@@ -1,5 +1,15 @@
 # Change Log #
 
+## v3.0.2 ##
+
+* Fixed Issue #22 - added Newtonsoft.Json as a nuget dependency. 
+
+## v3.0.1 ##
+
+* Fixed Issue #19 - allow multiple levels of inheritance
+* Fixed Issue #20 - fixed behavior with PerfView when no keywords are specified
+* Updated dependent packages
+
 ## v3.0.0 ##
 
 * **IMPORTANT** - ESP now has autokeywords OFF by default. **This is a breaking change to the behavior of ESP.** Now ESP behaves just like a default EventSource would. If want autokeywords, you can turn it on by setting `EventSourceImplementer.ForceAutoKeywords` to true, or by adding `[EventSourceImplementation(AutoKeywords=true)]` to an interface or class definition. 
