@@ -1,5 +1,9 @@
 # Change Log #
 
+## v3.0.3 ##
+
+* Fixed Issue #23 - parameterless methods are not logged to PerfView in x64 mode.
+
 ## v3.0.2 ##
 
 * Fixed Issue #22 - added Newtonsoft.Json as a nuget dependency. 
