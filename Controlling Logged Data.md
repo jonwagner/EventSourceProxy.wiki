@@ -58,6 +58,10 @@ We can also apply the TraceAs attribute to the method itself.
 
 Here, earliest and latest are bundled together into a column called "Data", but Sender and Recipient are still separate.
 
+TraceAs also has a Format parameter, if you need to format something special:
+
+    void MoveMoney([TraceAs(Format="$0.00")]double money);
+
 We can also ignore parameters. Suppose we don't care when an email was sent:
 
 	void Send(Email email, [TraceIgnore] DateTime when);

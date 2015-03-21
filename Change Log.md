@@ -1,5 +1,13 @@
 # Change Log #
 
+## v3.0.4 ##
+
+* Fixed Issue #33 - parameter converters fail when type changes
+* Implemented Issue #35 - allow event sources to be renamed at runtime
+* Implemented Issue #36 - allow TraceAs attribute to have a format specifier
+* Implemented Issue #37 - verify message format strings when constructing interface
+* Added option to throw on WriteErrors
+
 ## v3.0.3 ##
 
 * Fixed Issue #23 - parameterless methods are not logged to PerfView in x64 mode.
@@ -16,7 +24,7 @@
 
 ## v3.0.0 ##
 
-* **IMPORTANT** - ESP now has autokeywords OFF by default. **This is a breaking change to the behavior of ESP.** Now ESP behaves just like a default EventSource would. If want autokeywords, you can turn it on by setting `EventSourceImplementer.ForceAutoKeywords` to true, or by adding `[EventSourceImplementation(AutoKeywords=true)]` to an interface or class definition. 
+* **IMPORTANT** - ESP now has autokeywords OFF by default. **This is a breaking change to the behavior of ESP.** Now ESP behaves just like a default EventSource would. If you want autokeywords, you can turn it on by setting `EventSourceImplementer.ForceAutoKeywords` to true, or by adding `[EventSourceImplementation(AutoKeywords=true)]` to an interface or class definition. 
 
 ## v2.1.1 ##
 

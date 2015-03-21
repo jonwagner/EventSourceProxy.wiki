@@ -63,6 +63,10 @@ Here we have defined keywords by type of object (beer or glass). We can now turn
 * Opcode - generally represents the time dimension or a single operation within the task, such as "Starting", "FetchedData", "Formatted", "Stopping"
 * Keywords - generally represents a functional dimension of the task, such as "Database", "Formatting", "Network"
 
+You can also change the implementation attribute at runtime. For example, if you get an interface from someone else, you can change it this way:
+
+	EventSourceImplementation.For<IFrameworkSomething>(new EventSourceImplementation(Name="Stuff")]
+
 ## Event Attribute ##
 
 The Event Attribute is part of .NET 4.5, it is applied to methods in the Event Source class or interface. It defines the Event Id, Message, and other elements of the event.

@@ -31,6 +31,7 @@ Follow [@jonwagnerdotcom](http://twitter.com/#!jonwagnerdotcom) for latest updat
 ## Some Tracing Basics
 
 * [[Getting the EventSource Manifest or GUID]]
+* To get the events into the Windows Event Log, see [[Getting the EventSource Manifest or GUID]] 
 * [[Using PerfView for ETW Tracing]]
 * [[Using LogMan for ETW Tracing]]
 * [[Using EntLib6 ETW Listeners]]
