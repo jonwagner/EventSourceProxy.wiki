@@ -45,7 +45,7 @@ Follow [@jonwagnerdotcom](http://twitter.com/#!jonwagnerdotcom) for latest updat
 * [[Managing Activity & Correlation IDs]]
 * [[Overriding Event Implementation]]
 * [[EventKeywords]]
-* [[Logging Private Classes]]
+* [[Logging Internal Classes]]
 
 ## Tracing Existing Code ##
 
