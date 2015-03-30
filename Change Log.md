@@ -1,5 +1,9 @@
 # Change Log #
 
+## v3.0.5 ##
+
+* Implemented Issue #25 - easy way to add multiple context data parameters
+
 ## v3.0.4 ##
 
 * Fixed Issue #33 - parameter converters fail when type changes
