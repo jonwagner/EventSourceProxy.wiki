@@ -179,6 +179,32 @@ You can use these rules for lots of cool things:
 * Emit context data without writing your own TraceContextProvider.
 	* See [[Adding Additional Logging Context]]
 
+## Transforming Logged Data using a custom TraceTransformAttribute ##
+
+An extensible TraceTransformAttribute is also provided. You can use this attribute to define your own transformation methods which can be applied via attributes:
+
+	interface IBill
+	{
+		void CreditCardPayment ([TraceMaskCardNumber] string cardnumber, DateTime expiration)
+	}
+
+The TraceMaskCardNumber attribute could be constructed as follows:
+
+	public class TraceMaskCardNumberAttribute : TraceMethodAttribute
+	{		
+		public override MethodInfo GetMethod(Type inputType)
+		{
+			return GetType().GetMethod("MaskAccount");
+		}
+
+		public static string MaskAccount(string input)
+		{
+			return input.Substring(0, 4)  new string('x', input.Length - 4);
+		}
+	}
+
+The method returned by the overridden GetMethod() will be invoked for each input parameter the attribute is applied to. The method must have a single input parameter whose type matches the trace parameter type the attribute is applied to. For example, if the above TraceMaskCardNumberAttribute were to be applied to a trace parameter with a type of DateTime an exception would be thrown when the parameter mappings are evaluated for the interface.
+
 ## Controlling Logged Data Through a Custom TraceParameterProvider ##
 
 You can also implement your own TraceParameterProvider. It would need to inspect a method and generate a set of rules that would specify the logged parameters and how to generate them.
