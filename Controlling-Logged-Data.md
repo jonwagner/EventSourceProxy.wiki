@@ -190,7 +190,7 @@ An extensible TraceTransformAttribute is also provided. You can use this attribu
 
 The TraceMaskCardNumber attribute could be constructed as follows:
 
-	public class TraceMaskCardNumberAttribute : TraceMethodAttribute
+	public class TraceMaskCardNumberAttribute : TraceTransformAttribute
 	{		
 		public override MethodInfo GetMethod(Type inputType)
 		{
