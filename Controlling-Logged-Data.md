@@ -192,7 +192,7 @@ The TraceMaskCardNumber attribute could be constructed as follows:
 
 	public class TraceMaskCardNumberAttribute : TraceTransformAttribute
 	{		
-		public override MethodInfo GetMethod(Type inputType)
+		public override MethodInfo GetTransformMethod(Type inputType)
 		{
 			return GetType().GetMethod("MaskAccount");
 		}
@@ -203,7 +203,7 @@ The TraceMaskCardNumber attribute could be constructed as follows:
 		}
 	}
 
-The method returned by the overridden GetMethod() will be invoked for each input parameter the attribute is applied to. The method must have a single input parameter whose type matches the trace parameter type the attribute is applied to. For example, if the above TraceMaskCardNumberAttribute were to be applied to a trace parameter with a type of DateTime an exception would be thrown when the parameter mappings are evaluated for the interface.
+The method returned by the overridden GetTransformMethod() will be invoked for each input parameter the attribute is applied to. The method must have a single input parameter whose type matches the trace parameter type the attribute is applied to. For example, if the above TraceMaskCardNumberAttribute were to be applied to a trace parameter with a type of DateTime an exception would be thrown when the parameter mappings are evaluated for the interface.
 
 ## Controlling Logged Data Through a Custom TraceParameterProvider ##
 
